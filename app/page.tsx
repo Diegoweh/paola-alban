@@ -9,6 +9,10 @@ import {
   EVENT_DATE_ISO,
   EVENT_DATE_LABEL,
   EVENT_TIME_LABEL,
+  PRICE_GENERAL,
+  PRICE_VIP,
+  SEO_DESCRIPTION,
+  SITE_URL,
   SOCIAL,
   VSL_VIDEO_URL,
 } from "./config";
@@ -108,9 +112,54 @@ function Arrow() {
   );
 }
 
+const PAOLA = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/#paola-alban`,
+  name: "Paola Albán",
+  url: "https://www.paolaalban.com",
+  image: `${SITE_URL}/images/paola-2.png`,
+  jobTitle: "Inversionista y mentora en bienes raíces",
+  sameAs: [SOCIAL.facebook, SOCIAL.instagram, SOCIAL.x],
+};
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    PAOLA,
+    {
+      "@type": "EducationEvent",
+      name: "Masterclass Invierte, Transforma y Gana",
+      description: SEO_DESCRIPTION,
+      url: SITE_URL,
+      inLanguage: "es",
+      startDate: EVENT_DATE_ISO,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+      location: { "@type": "VirtualLocation", url: SITE_URL },
+      image: [`${SITE_URL}/images/paola-2.png`, `${SITE_URL}/images/paola-reviews.png`],
+      organizer: { "@id": `${SITE_URL}/#paola-alban` },
+      performer: { "@id": `${SITE_URL}/#paola-alban` },
+      offers: [
+        { name: "Masterclass General", price: PRICE_GENERAL },
+        { name: "Masterclass VIP", price: PRICE_VIP },
+      ].map((o) => ({
+        "@type": "Offer",
+        ...o,
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/#planes`,
+      })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <Reveal />
       <MobileCta />
 

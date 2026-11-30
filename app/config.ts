@@ -17,3 +17,12 @@ export const SOCIAL = {
   instagram: "https://www.instagram.com/",
   x: "https://x.com/",
 };
+
+// SEO
+export const SITE_URL = "https://www.paolaayuda.com";
+export const SITE_NAME = "Paola Albán";
+export const SEO_TITLE = "Masterclass Invierte, Transforma y Gana | Paola Albán";
+export const SEO_DESCRIPTION =
+  "Masterclass en vivo con Paola Albán: aprende a invertir en bienes raíces en Estados Unidos, aunque empieces desde cero. 13 de febrero 2027 · 100% online por Zoom.";
+export const PRICE_GENERAL = 99;
+export const PRICE_VIP = 399;
